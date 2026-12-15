@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5413
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.facilityequipmentschedulinglogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5413")
+  (:iri-base "https://itonami.cloud/ns/facility-equipment-scheduling-logistics#")
+
+  (class :facility-equipment-scheduling-logistics/EquipmentReadinessRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/equipmentCategory :facility-equipment-scheduling-logistics/readinessStatus :facility-equipment-scheduling-logistics/lastInspectionTimestamp :facility-equipment-scheduling-logistics/inspectionScore :facility-equipment-scheduling-logistics/isOperational])
+    (:invariant "No action that involves physical restraint, use of force, disciplinary sanction, or restriction of an incarcerated person's movement, access")
+    (:meaning "governor"))
+
+  (class :facility-equipment-scheduling-logistics/StaffShiftSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/shiftDate :facility-equipment-scheduling-logistics/shiftStart :facility-equipment-scheduling-logistics/shiftEnd :facility-equipment-scheduling-logistics/assignedStaffId :facility-equipment-scheduling-logistics/isCoverageConfirmed])
+    (:invariant "An EquipmentReadinessRecord cannot transition to isOperational=true unless inspectionScore >= 0.85 and lastInspectionTimestamp is within 90")
+    (:meaning "equipment-readiness"))
+
+  (class :facility-equipment-scheduling-logistics/TrainingComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/trainingType :facility-equipment-scheduling-logistics/completionDate :facility-equipment-scheduling-logistics/certificationExpiry :facility-equipment-scheduling-logistics/complianceScore :facility-equipment-scheduling-logistics/isCertified])
+    (:invariant "A StaffShiftSchedule cannot have isCoverageConfirmed=true unless the assignedStaffId has a valid TrainingComplianceRecord with isCertified=t")
+    (:meaning "shift-scheduling"))
+
+  (class :facility-equipment-scheduling-logistics/ProcurementCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/itemDescription :facility-equipment-scheduling-logistics/estimatedCost :facility-equipment-scheduling-logistics/requestDate :facility-equipment-scheduling-logistics/approvalStatus :facility-equipment-scheduling-logistics/isGovernorApproved])
+    (:invariant "A ProcurementCoordination record cannot have isGovernorApproved=true unless approvalStatus is 'approved' and the itemDescription does not re")
+    (:meaning "procurement"))
+
+  (class :facility-equipment-scheduling-logistics/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/actionType :facility-equipment-scheduling-logistics/actorIdentity :facility-equipment-scheduling-logistics/timestamp :facility-equipment-scheduling-logistics/governorDecision :facility-equipment-scheduling-logistics/isImmutable])
+    (:invariant "Once an AuditLedgerEntry has isImmutable=true, no subsequent action may modify any property of that entry. Append-only semantics are enforce")
+    (:meaning "audit-ledger"))
+
+  (class :facility-equipment-scheduling-logistics/FacilityZone
+    (:extends [:kotoba/Resource])
+    (:implements [:facility-equipment-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :facility-equipment-scheduling-logistics/entityId)
+    (:required [:facility-equipment-scheduling-logistics/entityId :facility-equipment-scheduling-logistics/zoneName :facility-equipment-scheduling-logistics/zoneType :facility-equipment-scheduling-logistics/capacity :facility-equipment-scheduling-logistics/isActive :facility-equipment-scheduling-logistics/lastAccessLogTimestamp])
+    (:invariant "A FacilityZone cannot have isActive=true unless it has at least one linked EquipmentReadinessRecord with isOperational=true and at least one")
+    (:meaning "facility-zone"))
+
+  (relation :facility-equipment-scheduling-logistics/equipmentAssignedToZone
+    (:from :facility-equipment-scheduling-logistics/EquipmentReadinessRecord)
+    (:to :facility-equipment-scheduling-logistics/FacilityZone)
+    (:foreign-key :facility-equipment-scheduling-logistics/entityId))
+
+  (relation :facility-equipment-scheduling-logistics/shiftScheduleForStaffTraining
+    (:from :facility-equipment-scheduling-logistics/StaffShiftSchedule)
+    (:to :facility-equipment-scheduling-logistics/TrainingComplianceRecord)
+    (:foreign-key :facility-equipment-scheduling-logistics/entityId))
+
+  (relation :facility-equipment-scheduling-logistics/procurementForEquipment
+    (:from :facility-equipment-scheduling-logistics/ProcurementCoordination)
+    (:to :facility-equipment-scheduling-logistics/EquipmentReadinessRecord)
+    (:foreign-key :facility-equipment-scheduling-logistics/entityId))
+
+  (relation :facility-equipment-scheduling-logistics/auditTrailForAction
+    (:from :facility-equipment-scheduling-logistics/AuditLedgerEntry)
+    (:to :facility-equipment-scheduling-logistics/EquipmentReadinessRecord)
+    (:foreign-key :facility-equipment-scheduling-logistics/entityId))
+
+  (relation :facility-equipment-scheduling-logistics/zoneCoverageForShift
+    (:from :facility-equipment-scheduling-logistics/FacilityZone)
+    (:to :facility-equipment-scheduling-logistics/StaffShiftSchedule)
+    (:foreign-key :facility-equipment-scheduling-logistics/entityId))
+
+  (action :facility-equipment-scheduling-logistics/update-equipment-readiness
+    (:target :facility-equipment-scheduling-logistics/EquipmentReadinessRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new inspection result and updates the operational readiness status of a non-weapon facility equipment item."))
+
+  (action :facility-equipment-scheduling-logistics/confirm-shift-coverage
+    (:target :facility-equipment-scheduling-logistics/StaffShiftSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies and confirms that a scheduled shift has adequate staffing coverage for the assigned facility zone."))
+
+  (action :facility-equipment-scheduling-logistics/record-training-completion
+    (:target :facility-equipment-scheduling-logistics/TrainingComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a staff member's completion of mandatory training and updates certification status."))
+
+  (action :facility-equipment-scheduling-logistics/approve-procurement-request
+    (:target :facility-equipment-scheduling-logistics/ProcurementCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-gated approval workflow for non-weapon facility equipment procurement requests."))
+
+  (action :facility-equipment-scheduling-logistics/seal-audit-ledger-entry
+    (:target :facility-equipment-scheduling-logistics/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing future modification to ensure accountability."))
+
+  (action :facility-equipment-scheduling-logistics/activate-facility-zone
+    (:target :facility-equipment-scheduling-logistics/FacilityZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a facility zone for operational use and begins tracking equipment assignments and shift coverage."))
+
+)
