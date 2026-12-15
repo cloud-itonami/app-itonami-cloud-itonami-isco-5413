@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-541-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5413",
+  "ontologySha256": "90f5c9f260fda90f47fc699bfea38ca27aa33d726be107a95043823c69591fce",
+  "ontologyMetadataSha256": "edce11085a0d7539d780707afbe47a3898cc5d11a4320249a521e62271cf6d03",
+  "sdkTreeSha256": "bccf93df049caede2894ad3406c85b3e60083de5fa84e5b56d6fce6eb463392c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dee080fafc44b1c205a8aadae30f919c353f00c9c0c24b63ae15c218edbfed64"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9d7406fdd0e05e949b7dbb22b0a56a22a397e2afd3c8787cdbab03ab3d6d81a3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9e72acc461eddf015bfd5bd821a0cfd23b70aef5ebef8e539257fdab65fb8064"
+    },
+    {
+      "path": "sdk/ontology/actions/activateFacilityZone.ts",
+      "sha256": "e5a3906ee11a30fc174f3959fcf168db502ccfd4139b3c7352640ab20db45e36"
+    },
+    {
+      "path": "sdk/ontology/actions/approveProcurementRequest.ts",
+      "sha256": "8a59e66635b4c80769fa3844bd9057605852ef57a0d5dfbc74357589cb511aa2"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmShiftCoverage.ts",
+      "sha256": "1dbdbf118e98d295cd460842120d6423b180848b8f93ae92cddc7e601cef5977"
+    },
+    {
+      "path": "sdk/ontology/actions/recordTrainingCompletion.ts",
+      "sha256": "606fe78ccef89790c0ad1839a6967c4d3760b39feb6735ed7875c09d4b3aa2ff"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "351ecd38bd43601b76760ce63631b4bc584d809922070f72b7d50f2237a3d008"
+    },
+    {
+      "path": "sdk/ontology/actions/updateEquipmentReadiness.ts",
+      "sha256": "e70339681700b8c8bf73157f26974802a67b490c950c5456689414087dfb91c4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e761627efb5c13faebd35b90a3a8b554f9f1a4c451f8f48feec095b3de2e0b47"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d888840bfdff858107269869ab08a7c40fa27e71659d8c350c1d959c324d6eca"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1bd355515385e0e142e404909ceec59c0e2503bac4a59bfe2ab2a5b4ac3d55c2"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentReadinessRecord.ts",
+      "sha256": "e42ee92d11ffc337230bf76e143ad5964e76b2ca02a2d556216e6f20c6fcc725"
+    },
+    {
+      "path": "sdk/ontology/objects/FacilityZone.ts",
+      "sha256": "685dfd5ee2dfe4de060cf0931675493fd19716b302e9dd07d5e96a0af9bb4416"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcurementCoordination.ts",
+      "sha256": "9be179bb26d28891bc1b77cd5cffd42b7c026d7f802b9621426f9f886d3417e5"
+    },
+    {
+      "path": "sdk/ontology/objects/StaffShiftSchedule.ts",
+      "sha256": "a4664a301fd77662dadc00ed37aaa0b0ff3661b15c8e73bd031110d47dfb7af5"
+    },
+    {
+      "path": "sdk/ontology/objects/TrainingComplianceRecord.ts",
+      "sha256": "bdef86469e28af5e07d76869ca7a7004a789a56074b7e2201e9896494cde9070"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
