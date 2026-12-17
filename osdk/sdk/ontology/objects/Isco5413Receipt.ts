@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrainingComplianceRecord } from './TrainingComplianceRecord.js';
-import type { FacilityZone } from './FacilityZone.js';
+import type { Isco5413SchemeEntry } from './Isco5413SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffShiftSchedule {
+export namespace Isco5413Receipt {
   export type PropertyKeys =
-    | 'assignedStaffId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCoverageConfirmed'
-    | 'shiftDate'
-    | 'shiftEnd'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly trainingRecords: TrainingComplianceRecord.ObjectSet;
-    readonly zoneRecords: $SingleLinkAccessor<FacilityZone>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5413SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedStaffId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedStaffId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace StaffShiftSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace StaffShiftSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsCoverageConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCoverageConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'ReceiptId'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'RootCid'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace StaffShiftSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffShiftSchedule, StaffShiftSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5413Receipt, Isco5413Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffShiftSchedule.Props = keyof StaffShiftSchedule.Props,
-  > = $Osdk.Instance<StaffShiftSchedule, OPTIONS, K>;
+    K extends keyof Isco5413Receipt.Props = keyof Isco5413Receipt.Props,
+  > = $Osdk.Instance<Isco5413Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffShiftSchedule.Props = keyof StaffShiftSchedule.Props,
+    K extends keyof Isco5413Receipt.Props = keyof Isco5413Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffShiftSchedule extends $ObjectTypeDefinition {
+export interface Isco5413Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffShiftSchedule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5413Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffShiftSchedule.ObjectSet;
-    props: StaffShiftSchedule.Props;
-    linksType: StaffShiftSchedule.Links;
-    strictProps: StaffShiftSchedule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StaffShiftSchedule';
-    description: 'Manages shift assignments, coverage gaps, and scheduling compliance for correctional facility personnel.';
-    displayName: 'Staff Shift Schedule';
+    objectSet: Isco5413Receipt.ObjectSet;
+    props: Isco5413Receipt.Props;
+    linksType: Isco5413Receipt.Links;
+    strictProps: Isco5413Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5413Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5413.';
+    displayName: 'ISCO-5413 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface StaffShiftSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trainingRecords: $ObjectMetadata.Link<TrainingComplianceRecord, true>;
-      zoneRecords: $ObjectMetadata.Link<FacilityZone, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5413SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedStaffId'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedStaffId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface StaffShiftSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface StaffShiftSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCoverageConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isCoverageConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'ReceiptId'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'RootCid'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface StaffShiftSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffShiftSchedule';
+    rid: 'ri.Isco5413Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffShiftSchedule = {
+export const Isco5413Receipt = {
   type: 'object',
-  apiName: 'StaffShiftSchedule',
+  apiName: 'Isco5413Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffShiftSchedule',
+    rid: 'ri.Isco5413Receipt',
   },
-} satisfies StaffShiftSchedule & { internalDoNotUseMetadata: { rid: string } } as StaffShiftSchedule;
+} satisfies Isco5413Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5413Receipt;
